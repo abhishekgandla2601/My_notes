@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#141414">
+<title>Ethics | Notesflix</title>
+
+<style>
+:root {
+    --bg: #141414;
+    --red: #e50914;
+    --white: #f5f5f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    background: linear-gradient(
+        180deg,
+        rgba(0,0,0,.9),
+        rgba(0,0,0,.2)
+    );
+}
+
+.brand {
+    color: var(--red);
+    font-size: 2rem;
+    font-weight: 900;
+    text-decoration: none;
+    letter-spacing: -1.5px;
+}
+
+.back-link {
+    color: #ddd;
+    text-decoration: none;
+    font-size: .85rem;
+}
+
+.back-link:hover {
+    color: var(--red);
+}
+
+/* MAIN */
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 55px 0 70px;
+}
+
+.eyebrow {
+    color: var(--red);
+    font-size: .75rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin: 12px 0;
+    letter-spacing: -2px;
+}
+
+.subtitle {
+    color: #aaa;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 45px;
+}
+
+/* SECTION HEADING */
+
+.section-heading {
+    font-size: 1.4rem;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-heading::before {
+    content: "";
+    width: 4px;
+    height: 25px;
+    background: var(--red);
+    border-radius: 5px;
+}
+
+/* DATE CARDS */
+
+.date-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.date-card {
+    min-height: 240px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 25px;
+    border-radius: 8px;
+    overflow: hidden;
+    text-decoration: none;
+    color: white;
+    isolation: isolate;
+    background: #292929;
+    box-shadow: 0 12px 28px rgba(0,0,0,.3);
+    transition: transform .3s ease,
+                box-shadow .3s ease;
+}
+
+.date-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(
+            circle at 75% 20%,
+            rgba(255,190,110,.4),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #302014,
+            #65442b,
+            #17110e
+        );
+    transition: transform .4s ease;
+}
+
+.date-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        0deg,
+        rgba(0,0,0,.95),
+        rgba(0,0,0,.15)
+    );
+}
+
+.date-card:hover {
+    transform: translateY(-7px) scale(1.02);
+    box-shadow: 0 18px 35px rgba(0,0,0,.5),
+                0 0 0 2px var(--red);
+}
+
+.date-card:hover::before {
+    transform: scale(1.1);
+}
+
+/* CARD DETAILS */
+
+.card-number {
+    color: #ddd;
+    font-size: .7rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.date {
+    font-size: 1.7rem;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.day {
+    color: #ccc;
+    font-size: .85rem;
+    margin: 0;
+}
+
+.open-notes {
+    margin-top: 22px;
+    font-size: .75rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-transform: uppercase;
+}
+
+.arrow {
+    width: 25px;
+    height: 25px;
+    border: 1px solid white;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    transition: .3s;
+}
+
+.date-card:hover .arrow {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    border-top: 1px solid #303030;
+    padding: 25px;
+    color: #777;
+    font-size: .75rem;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .date-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .date-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .date-card {
+        min-height: 210px;
+    }
+
+    .navbar {
+        height: 65px;
+    }
+
+    .brand {
+        font-size: 1.5rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <a href="index.html" class="brand">
+        NOTESFLIX
+    </a>
+
+    <a href="index.html" class="back-link">
+        ← Back to Home
+    </a>
+
+</header>
+
+
+<!-- MAIN CONTENT -->
+
+<main>
+
+    <p class="eyebrow">
+        Your Running Notes Library
+    </p>
+
+    <h1>ETHICS</h1>
+
+    <p class="subtitle">
+        Your daily Ethics notes, organised by date.
+        Select a date to access your notes.
+    </p>
+
+
+    <!-- DATE CARDS -->
+
+    <h2 class="section-heading">
+        December 2026
+    </h2>
+
+    <div class="date-grid">
+
+        <!-- 21 DECEMBER -->
+
+        <a href="ethics-21-12-26.html"
+           class="date-card">
+
+            <span class="card-number">
+                DAY 01
+            </span>
+
+            <h3 class="date">
+                21 December 2026
+            </h3>
+
+            <p class="day">
+                Monday
+            </p>
+
+            <span class="open-notes">
+                Open Notes
+                <span class="arrow">›</span>
+            </span>
+
+        </a>
+
+
+        <!-- 22 DECEMBER -->
+
+        <a href="ethics-22-12-26.html"
+           class="date-card">
+
+            <span class="card-number">
+                DAY 02
+            </span>
+
+            <h3 class="date">
+                22 December 2026
+            </h3>
+
+            <p class="day">
+                Tuesday
+            </p>
+
+            <span class="open-notes">
+                Open Notes
+                <span class="arrow">›</span>
+            </span>
+
+        </a>
+
+
+        <!-- 23 DECEMBER -->
+
+        <a href="ethics-23-12-26.html"
+           class="date-card">
+
+            <span class="card-number">
+                DAY 03
+            </span>
+
+            <h3 class="date">
+                23 December 2026
+            </h3>
+
+            <p class="day">
+                Wednesday
+            </p>
+
+            <span class="open-notes">
+                Open Notes
+                <span class="arrow">›</span>
+            </span>
+
+        </a>
+
+
+        <!-- 24 DECEMBER -->
+
+        <a href="ethics-24-12-26.html"
+           class="date-card">
+
+            <span class="card-number">
+                DAY 04
+            </span>
+
+            <h3 class="date">
+                24 December 2026
+            </h3>
+
+            <p class="day">
+                Thursday
+            </p>
+
+            <span class="open-notes">
+                Open Notes
+                <span class="arrow">›</span>
+            </span>
+
+        </a>
+
+
+        <!-- 25 DECEMBER -->
+
+        <a href="ethics-25-12-26.html"
+           class="date-card">
+
+            <span class="card-number">
+                DAY 05
+            </span>
+
+            <h3 class="date">
+                25 December 2026
+            </h3>
+
+            <p class="day">
+                Friday
+            </p>
+
+            <span class="open-notes">
+                Open Notes
+                <span class="arrow">›</span>
+            </span>
+
+        </a>
+
+
+        <!-- 26 DECEMBER -->
+
+        <a href="ethics-26-12-26.html"
+           class="date-card">
+
+            <span class="card-number">
+                DAY 06
+            </span>
+
+            <h3 class="date">
+                26 December 2026
+            </h3>
+
+            <p class="day">
+                Saturday
+            </p>
+
+            <span class="open-notes">
+                Open Notes
+                <span class="arrow">›</span>
+            </span>
+
+        </a>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+    NOTESFLIX • ETHICS RUNNING NOTES
+</footer>
+
+</body>
+</html>
