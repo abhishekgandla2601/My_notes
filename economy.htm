@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economy | NOTESFLIX</title>
+    <link rel="icon" type="image/png" href="https://i.pinimg.com/736x/80/3b/b4/803bb4d735757f1add68760f2c21f58e.jpg">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #141414;
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 25px 6%;
+            background: #101010;
+            border-bottom: 1px solid #292929;
+        }
+
+        .logo {
+            color: #e50914;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            padding: 45px 6%;
+        }
+
+        .heading {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            font-size: 15px;
+            margin-bottom: 35px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            min-height: 190px;
+            padding: 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .card-one {
+            background: linear-gradient(135deg, #064e3b, #10b981);
+        }
+
+        .card-two {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+        }
+
+        .number {
+            font-size: 14px;
+            color: #eee;
+            font-weight: bold;
+        }
+
+        .card h2 {
+            font-size: 23px;
+            line-height: 1.4;
+            margin: 15px 0;
+        }
+
+        .open {
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            border-top: 1px solid #292929;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 5%;
+            }
+
+            .heading {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">NOTESFLIX</div>
+    </header>
+
+    <main class="container">
+
+        <h1 class="heading">Economy</h1>
+
+        <p class="subtitle">
+            Your economy notes, organised date by date.
+        </p>
+
+        <div class="cards">
+
+            <!-- 17 December 2026 -->
+            <a href="economy-17-12-26.html" class="card card-one">
+
+                <span class="number">17/12/26</span>
+
+                <h2>Money Market</h2>
+
+                <span class="open">OPEN NOTES →</span>
+
+            </a>
+
+            <!-- 18 December 2026 -->
+            <a href="economy-18-12-26.html" class="card card-two">
+
+                <span class="number">18/12/26</span>
+
+                <h2>Money Market</h2>
+
+                <span class="open">OPEN NOTES →</span>
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 NOTESFLIX | Your Personal Learning Library
+    </footer>
+
+</body>
+</html>
