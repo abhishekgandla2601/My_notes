@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#141414">
+
+<title>PDF Viewer | NOTESFLIX</title>
+
+<!-- PDF.js Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<style>
+
+:root {
+    --bg: #141414;
+    --panel: #202020;
+    --red: #e50914;
+    --white: #f5f5f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    background: #101010;
+    border-bottom: 1px solid #292929;
+}
+
+.brand {
+    color: var(--red);
+    font-size: 1.8rem;
+    font-weight: 900;
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.back-link {
+    color: #ddd;
+    text-decoration: none;
+    font-size: .85rem;
+}
+
+.back-link:hover {
+    color: var(--red);
+}
+
+/* HEADER */
+
+.header {
+    padding: 25px 5% 15px;
+}
+
+.header h1 {
+    font-size: 1.5rem;
+    margin: 0 0 7px;
+}
+
+.header p {
+    color: #999;
+    font-size: .85rem;
+    margin: 0;
+}
+
+/* TOOLBAR */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    background: var(--panel);
+    border-top: 1px solid #303030;
+    border-bottom: 1px solid #303030;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.toolbar button {
+    background: #333;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 5px;
+    padding: 9px 13px;
+    cursor: pointer;
+    font-size: .85rem;
+    transition: .2s;
+}
+
+.toolbar button:hover {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+.toolbar button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.page-info {
+    color: #ddd;
+    font-size: .85rem;
+    padding: 0 8px;
+    white-space: nowrap;
+}
+
+.zoom-info {
+    color: #ddd;
+    font-size: .8rem;
+    min-width: 42px;
+    text-align: center;
+}
+
+/* PDF VIEWER */
+
+.viewer-area {
+    width: 100%;
+    min-height: 70vh;
+    padding: 25px 12px 50px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #181818;
+}
+
+.pdf-container {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    justify-content: center;
+}
+
+canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    background: white;
+    box-shadow: 0 5px 25px rgba(0,0,0,.5);
+}
+
+.status {
+    color: #aaa;
+    text-align: center;
+    padding: 35px 15px;
+    font-size: .9rem;
+}
+
+.status.error {
+    color: #ff7777;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 22px;
+    text-align: center;
+    color: #666;
+    font-size: .7rem;
+    letter-spacing: 1px;
+    border-top: 1px solid #292929;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: 58px;
+    }
+
+    .brand {
+        font-size: 1.4rem;
+    }
+
+    .header {
+        padding: 22px 5% 15px;
+    }
+
+    .header h1 {
+        font-size: 1.25rem;
+    }
+
+    .toolbar {
+        gap: 7px;
+        padding: 11px 5px;
+    }
+
+    .toolbar button {
+        padding: 9px 10px;
+        font-size: .75rem;
+    }
+
+    .viewer-area {
+        padding: 15px 0 30px;
+    }
+
+    .page-info {
+        font-size: .75rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <a href="index.html" class="brand">
+        NOTESFLIX
+    </a>
+
+    <a href="ethics.html" class="back-link">
+        ← Back
+    </a>
+
+</header>
+
+
+<!-- DOCUMENT HEADER -->
+
+<section class="header">
+
+    <h1 id="documentTitle">
+        Running Notes
+    </h1>
+
+    <p>
+        NOTESFLIX • PDF DOCUMENT VIEWER
+    </p>
+
+</section>
+
+
+<!-- PDF TOOLBAR -->
+
+<div class="toolbar">
+
+    <button id="prevBtn" disabled>
+        ◀ Previous
+    </button>
+
+    <span class="page-info">
+        Page <span id="pageNum">0</span>
+        /
+        <span id="pageCount">0</span>
+    </span>
+
+    <button id="nextBtn" disabled>
+        Next ▶
+    </button>
+
+    <button id="zoomOut" disabled>
+        −
+    </button>
+
+    <span class="zoom-info" id="zoomValue">
+        100%
+    </span>
+
+    <button id="zoomIn" disabled>
+        +
+    </button>
+
+    <button id="fitBtn" disabled>
+        Fit Width
+    </button>
+
+    <button id="fullscreenBtn">
+        ⛶ Fullscreen
+    </button>
+
+    <button id="downloadBtn" disabled>
+        ↓ Download
+    </button>
+
+</div>
+
+
+<!-- PDF DISPLAY AREA -->
+
+<main class="viewer-area" id="viewerArea">
+
+    <div class="pdf-container">
+
+        <div id="status" class="status">
+            Loading PDF document...
+        </div>
+
+        <canvas id="pdfCanvas" hidden></canvas>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+    NOTESFLIX • YOUR PERSONAL RUNNING NOTES LIBRARY
+</footer>
+
+
+<script>
+
+// PDF.JS WORKER CONFIGURATION
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+
+// URL PARAMETERS
+
+const params = new URLSearchParams(window.location.search);
+
+const pdfFile = params.get("file");
+
+const title = params.get("title") || "Running Notes";
+
+document.getElementById("documentTitle").textContent = title;
+
+
+// ELEMENTS
+
+const canvas = document.getElementById("pdfCanvas");
+const ctx = canvas.getContext("2d");
+
+const status = document.getElementById("status");
+
+const pageNum = document.getElementById("pageNum");
+const pageCount = document.getElementById("pageCount");
+const zoomValue = document.getElementById("zoomValue");
+
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const zoomIn = document.getElementById("zoomIn");
+const zoomOut = document.getElementById("zoomOut");
+const fitBtn = document.getElementById("fitBtn");
+const fullscreenBtn = document.getElementById("fullscreenBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+
+
+// PDF VARIABLES
+
+let pdfDoc = null;
+let currentPage = 1;
+let scale = 1;
+let renderTask = null;
+let rendering = false;
+let renderAgain = false;
+let fitWidth = true;
+
+
+// LOAD PDF
+
+async function loadPDF() {
+
+    if (!pdfFile) {
+
+        showError(
+            "No PDF selected. Please provide a PDF file in the URL."
+        );
+
+        return;
+    }
+
+    try {
+
+        const loadingTask = pdfjsLib.getDocument(pdfFile);
+
+        pdfDoc = await loadingTask.promise;
+
+        pageCount.textContent = pdfDoc.numPages;
+
+        status.hidden = true;
+        canvas.hidden = false;
+
+        [prevBtn, nextBtn, zoomIn, zoomOut,
+         fitBtn, downloadBtn].forEach(btn => {
+            btn.disabled = false;
+        });
+
+        updateButtons();
+
+        renderPage();
+
+    } catch (error) {
+
+        showError(
+            "Unable to load PDF. Check the file path and try again."
+        );
+
+        console.error(error);
+
+    }
+
+}
+
+
+// ERROR MESSAGE
+
+function showError(message) {
+
+    canvas.hidden = true;
+
+    status.hidden = false;
+    status.textContent = message;
+    status.classList.add("error");
+
+}
+
+
+// RENDER PDF PAGE
+
+async function renderPage() {
+
+    if (!pdfDoc) return;
+
+    if (rendering) {
+        renderAgain = true;
+        return;
+    }
+
+    rendering = true;
+
+    try {
+
+        const page = await pdfDoc.getPage(currentPage);
+
+        const viewport = page.getViewport({ scale: 1 });
+
+        if (fitWidth) {
+
+            const availableWidth =
+                document.getElementById("viewerArea").clientWidth - 24;
+
+            scale = Math.min(
+                availableWidth / viewport.width,
+                2.5
+            );
+
+        }
+
+        const outputScale = window.devicePixelRatio || 1;
+
+        const scaledViewport = page.getViewport({
+            scale: scale * outputScale
+        });
+
+        canvas.width = Math.floor(scaledViewport.width);
+        canvas.height = Math.floor(scaledViewport.height);
+
+        canvas.style.width = Math.floor(
+            viewport.width * scale
+        ) + "px";
+
+        canvas.style.height = Math.floor(
+            viewport.height * scale
+        ) + "px";
+
+        const renderViewport = page.getViewport({
+            scale: scale * outputScale
+        });
+
+        renderTask = page.render({
+            canvasContext: ctx,
+            viewport: renderViewport
+        });
+
+        await renderTask.promise;
+
+        pageNum.textContent = currentPage;
+
+        zoomValue.textContent =
+            Math.round(scale * 100) + "%";
+
+        updateButtons();
+
+    } catch (error) {
+
+        if (error.name !== "RenderingCancelledException") {
+            console.error(error);
+        }
+
+    } finally {
+
+        rendering = false;
+        renderTask = null;
+
+        if (renderAgain) {
+            renderAgain = false;
+            renderPage();
+        }
+
+    }
+
+}
+
+
+// PAGE CONTROLS
+
+function updateButtons() {
+
+    prevBtn.disabled = currentPage <= 1;
+    nextBtn.disabled = currentPage >= pdfDoc.numPages;
+
+}
+
+
+// PREVIOUS PAGE
+
+prevBtn.addEventListener("click", () => {
+
+    if (currentPage <= 1) return;
+
+    currentPage--;
+
+    renderPage();
+
+});
+
+
+// NEXT PAGE
+
+nextBtn.addEventListener("click", () => {
+
+    if (currentPage >= pdfDoc.numPages) return;
+
+    currentPage++;
+
+    renderPage();
+
+});
+
+
+// ZOOM IN
+
+zoomIn.addEventListener("click", () => {
+
+    fitWidth = false;
+
+    scale = Math.min(scale + 0.15, 3);
+
+    renderPage();
+
+});
+
+
+// ZOOM OUT
+
+zoomOut.addEventListener("click", () => {
+
+    fitWidth = false;
+
+    scale = Math.max(scale - 0.15, 0.4);
+
+    renderPage();
+
+});
+
+
+// FIT WIDTH
+
+fitBtn.addEventListener("click", () => {
+
+    fitWidth = true;
+
+    renderPage();
+
+});
+
+
+// FULLSCREEN
+
+fullscreenBtn.addEventListener("click", async () => {
+
+    try {
+
+        const viewer = document.getElementById("viewerArea");
+
+        if (!document.fullscreenElement) {
+
+            await viewer.requestFullscreen();
+
+        } else {
+
+            await document.exitFullscreen();
+
+        }
+
+    } catch (error) {
+
+        console.error("Fullscreen unavailable:", error);
+
+    }
+
+});
+
+
+// DOWNLOAD PDF
+
+downloadBtn.addEventListener("click", () => {
+
+    if (!pdfFile) return;
+
+    const link = document.createElement("a");
+
+    link.href = pdfFile;
+    link.download = pdfFile.split("/").pop().split("?")[0];
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+});
+
+
+// MOBILE RESIZE
+
+let resizeTimer;
+
+window.addEventListener("resize", () => {
+
+    if (!fitWidth || !pdfDoc) return;
+
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(() => {
+        renderPage();
+    }, 200);
+
+});
+
+
+// KEYBOARD NAVIGATION
+
+document.addEventListener("keydown", event => {
+
+    if (event.target.matches("input, textarea, select")) return;
+
+    if (event.key === "ArrowRight") {
+        nextBtn.click();
+    }
+
+    if (event.key === "ArrowLeft") {
+        prevBtn.click();
+    }
+
+    if (event.key === "+" || event.key === "=") {
+        zoomIn.click();
+    }
+
+    if (event.key === "-") {
+        zoomOut.click();
+    }
+
+});
+
+
+// START
+
+loadPDF();
+
+</script>
+
+</body>
+</html>
